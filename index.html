@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A Liova monta a presença completa da sua empresa local: página profissional, perfil no Google Maps, endereço profissional, e-mail da empresa e gestão mensal.">
+<title>Liova Presença Digital — Sua empresa encontrada no Google</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e30613' d='M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#ffffff;
+    --red:#e30613;
+    --red-dark:#a80410;
+    --gray:#5c5c5c;
+    --faint:#9a9a9a;
+    --line:#e4e4e0;
+    --soft:#f6f6f4;
+    --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --pad:clamp(20px,5vw,72px);
+    --max:1440px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+    line-height:1.45;
+  }
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);position:relative}
+  .gridbg{position:relative}
+  .gridbg::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(10,10,10,.045) 1px,transparent 1px);
+    background-size:calc(100%/12) 100%;
+  }
+  header{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--ink);
+  }
+  .head-in{display:flex;align-items:center;gap:28px;height:64px}
+  .wordmark{display:flex;align-items:baseline;font-weight:800;font-size:30px;letter-spacing:-.045em;line-height:1;text-decoration:none}
+  .wordmark .pin-o{width:.62em;height:.78em;margin:0 .015em;transform:translateY(.06em)}
+  .head-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);border-left:1px solid var(--line);padding-left:14px}
+  nav.main{margin-left:auto;display:flex;gap:26px}
+  nav.main a{font-size:13.5px;font-weight:600;text-decoration:none;letter-spacing:.01em;padding:10px 2px;position:relative}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:0;background:var(--red);transition:width .25s cubic-bezier(.16,1,.3,1)}
+  nav.main a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;
+    font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:-.01em;
+    padding:15px 26px;border:2px solid var(--ink);background:var(--ink);color:#fff;
+    transition:background .2s,color .2s,transform .2s,box-shadow .2s;
+  }
+  .btn:hover{background:var(--red);border-color:var(--red);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:6px 6px 0 var(--red)}
+  .btn.small{padding:10px 18px;font-size:13.5px}
+  .btn .arr{font-weight:400}
+
+  .hero{padding-top:clamp(36px,6vh,72px);padding-bottom:clamp(48px,7vh,88px);overflow:clip}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+  .kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:26px}
+  .kicker::before{content:"";width:12px;height:12px;background:var(--red);flex:none}
+  h1{font-size:clamp(2.55rem,5.6vw,5.15rem);line-height:.98;letter-spacing:-.038em;font-weight:800}
+  h1 .line{display:block;position:relative}
+  h1 .line::before{
+    content:attr(data-text);position:absolute;inset:0;z-index:-1;
+    color:transparent;-webkit-text-stroke:1.2px rgba(10,10,10,.4);
+    transform:translate(var(--hx,5px),calc(var(--hx,5px)*.65));
+    pointer-events:none;
+  }
+  h1 .dot{color:var(--red)}
+  h1 .u{box-shadow:inset 0 -.14em 0 rgba(227,6,19,.22)}
+  .hero-sub{margin-top:28px;font-size:clamp(1.02rem,1.4vw,1.16rem);line-height:1.6;color:#2b2b2b;max-width:34em}
+  .hero-sub strong{font-weight:700}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:38px;padding-top:20px;border-top:1px solid var(--line)}
+  .hero-points li{list-style:none;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:9px}
+  .hero-points li::before{content:"";width:8px;height:8px;background:var(--red);flex:none}
+  .hero-meta{margin-top:18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);line-height:1.7}
+  .hero-meta b{color:var(--ink)}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border-top:1px solid #333;border-left:1px solid #333}
+  .contact-grid>div{padding:22px 24px;border-right:1px solid #333;border-bottom:1px solid #333}
+  .contact-grid .c-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ffb3b8;margin-bottom:10px}
+  .contact-grid a,.contact-grid p.c-val{font-size:16px;font-weight:700;color:#fff;text-decoration:none;line-height:1.45;overflow-wrap:anywhere}
+  .contact-grid a{border-bottom:2px solid var(--red)}
+  .contact-grid a:hover{color:#ffb3b8}
+  .foot-contacts{display:flex;flex-wrap:wrap;gap:8px 28px;width:100%;padding-top:20px;border-top:1px solid #2c2c2c;font-size:13.5px;color:#bdbdbd}
+  .foot-contacts a{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red)}
+  .foot-contacts a:hover{color:#ffb3b8}
+
+  .visual{position:relative;min-height:560px}
+  .stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1250px;perspective-origin:50% 42%}
+  .scene{
+    position:relative;width:min(540px,88vw);aspect-ratio:1;
+    transform-style:preserve-3d;
+    transform:rotateX(calc(54deg + var(--tilt-x,0deg))) rotateZ(calc(-40deg + var(--tilt-z,0deg)));
+    will-change:transform;
+  }
+  .plane{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .plane svg{width:100%;height:100%}
+  .plane-streets{background:#fbfbf9;border:1.5px solid var(--ink);box-shadow:26px 34px 44px rgba(10,10,10,.16);transform:translateZ(0)}
+  .plane-blocks{background:rgba(255,255,255,.42);border:1px solid rgba(10,10,10,.28);transform:translateZ(calc(var(--sep,30px)*.55))}
+  .plane-pin{transform:translateZ(var(--sep,30px))}
+  .pin-shadow{position:absolute;left:71.6%;top:35.8%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,10,10,.34),transparent 72%)}
+  .pin-stand{position:absolute;left:71.6%;top:35.8%;width:0;height:0;transform-style:preserve-3d;transform:rotateZ(40deg) rotateX(-54deg)}
+  .pin-inner{
+    position:absolute;left:-46px;bottom:-6px;width:92px;
+    animation:pin-bob 3.6s ease-in-out infinite;
+    filter:drop-shadow(-3px 3px 0 var(--red-dark)) drop-shadow(-6px 6px 0 #7d030c) drop-shadow(-10px 14px 14px rgba(10,10,10,.28));
+  }
+  @keyframes pin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .pin-label{
+    position:absolute;right:30px;bottom:40px;white-space:nowrap;
+    background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:-.01em;
+    padding:8px 13px;box-shadow:5px 5px 0 var(--red);
+  }
+  .pin-label small{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#ffb3b8;margin-top:1px}
+  .route{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:square;stroke-linejoin:miter}
+  .route-base{fill:none;stroke:rgba(227,6,19,.18);stroke-width:5}
+  .route-dot{fill:#fff;stroke:var(--ink);stroke-width:3}
+
+  .fcard{
+    position:absolute;z-index:5;background:#fff;border:1.5px solid var(--ink);
+    box-shadow:7px 7px 0 var(--ink);padding:14px 16px;max-width:250px;
+    transform:
+      translate(calc(var(--mx,0)*var(--f,1)*12px),calc(var(--my,0)*var(--f,1)*9px + var(--par,0px)*var(--f,1)))
+      rotateX(calc(var(--my,0)*-5deg)) rotateY(calc(var(--mx,0)*6deg));
+    will-change:transform;
+  }
+  .fcard .fc-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .fcard .fc-tag::before{content:"";width:7px;height:7px;background:var(--red)}
+  .fc-search{top:-2%;left:-7%;--f:.7}
+  .fc-search .q{display:flex;align-items:center;gap:9px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+  .fc-search .q svg{width:15px;height:15px;flex:none}
+  .fc-page{top:0;right:-3%;--f:.5}
+  .fc-page .url{font-family:var(--mono);font-size:13px;font-weight:700;white-space:nowrap}
+  .fc-page p{font-size:12.5px;color:var(--gray);margin-top:5px;line-height:1.45}
+  .fc-maps{bottom:4%;left:-6%;--f:1}
+  .fc-maps .name{font-weight:800;font-size:16.5px;letter-spacing:-.02em}
+  .fc-maps .stars{color:var(--red);font-size:14px;letter-spacing:2px;margin:3px 0 1px}
+  .fc-maps .stars span{color:var(--gray);font-size:12px;letter-spacing:0}
+  .fc-maps .chips{display:flex;gap:6px;margin-top:10px}
+  .fc-maps .chips span{font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);padding:4px 10px}
+  .fc-maps .chips span:first-child{background:var(--ink);color:#fff}
+  .fc-wa{bottom:9%;right:-5%;--f:1.25;max-width:236px}
+  .fc-wa .msg{background:var(--soft);border:1px solid var(--line);padding:10px 12px;font-size:13.5px;line-height:1.45}
+  .fc-wa .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--gray)}
+  .fc-wa .meta b{color:var(--ink)}
+  .fc-wa .ticks{color:var(--red);font-weight:700;letter-spacing:-2px}
+
+  section{scroll-margin-top:84px}
+  .sec{padding:clamp(64px,9vh,110px) 0}
+  .sec-head{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:clamp(36px,5vh,56px)}
+  .sec-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+  .sec-meta .n{color:var(--red);font-weight:700}
+  .sec-meta .r{color:var(--faint);text-align:right}
+  h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:15em}
+  h2 .dot{color:var(--red)}
+  .sec-lead{margin-top:20px;font-size:clamp(1rem,1.35vw,1.13rem);line-height:1.62;color:#2b2b2b;max-width:42em}
+  .sec-lead strong{font-weight:700}
+
+  .pain-list{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-bottom:clamp(36px,5vh,54px)}
+  .pain-list li{list-style:none;padding:24px 26px 24px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55;color:#2b2b2b}
+  .pain-list li+li{padding-left:26px;border-left:1px solid var(--line)}
+  .pain-list b{display:block;font-size:16.5px;letter-spacing:-.015em;margin-bottom:6px;color:var(--ink)}
+  .pain-list b::before{content:"✕ ";color:var(--red);font-weight:800}
+  .compare{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink)}
+  .compare>div{padding:clamp(24px,3.4vw,42px)}
+  .compare .who{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+  .compare h3{font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.03em;line-height:1.08;margin-bottom:12px}
+  .compare p{font-size:15px;line-height:1.6;color:#333}
+  .compare .rival{background:var(--ink);color:#fff}
+  .compare .rival .who{color:#ffb3b8}
+  .compare .rival p{color:#d8d8d8}
+  .compare .rival .stars{color:var(--red);letter-spacing:3px;margin:14px 0 4px;font-size:16px}
+  .compare .rival .stars span{color:#a8a8a8;font-size:12.5px;letter-spacing:0}
+  .compare .you{border-left:2px solid var(--ink);color:var(--faint)}
+  .compare .you h3{color:#b9b9b4}
+  .compare .you p{color:var(--faint)}
+  .compare .ghost-pin{width:44px;opacity:.22;margin:14px 0 4px}
+  .pain-close{margin-top:30px;font-size:clamp(1.15rem,2vw,1.5rem);font-weight:800;letter-spacing:-.025em;line-height:1.3}
+  .pain-close .hl{background:var(--red);color:#fff;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  .deliver{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+  .deliver article{padding:30px 28px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .25s;background:rgba(255,255,255,.6)}
+  .deliver article:hover{background:var(--soft)}
+  .deliver .num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  .deliver h3{font-size:21px;letter-spacing:-.028em;line-height:1.12;margin:44px 0 10px}
+  .deliver p{font-size:14.5px;line-height:1.62;color:#3a3a3a}
+  .deliver code{font-family:var(--mono);font-size:.92em;background:var(--soft);border:1px solid var(--line);padding:1px 6px;white-space:nowrap}
+  .deliver .bar{position:absolute;top:-2px;left:0;height:4px;width:0;background:var(--red);transition:width .45s cubic-bezier(.16,1,.3,1)}
+  .deliver article:hover .bar{width:100%}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,52px)}
+  .steps article{border-top:2px solid var(--ink);padding-top:22px}
+  .steps .big{font-size:clamp(4.2rem,7vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .steps article:last-child .big{color:var(--red);-webkit-text-stroke:2px var(--red)}
+  .steps h3{font-size:21px;letter-spacing:-.028em;margin:22px 0 10px}
+  .steps p{font-size:15px;line-height:1.62;color:#3a3a3a}
+  .steps-close{margin-top:clamp(40px,6vh,60px);background:var(--soft);border-left:6px solid var(--red);padding:24px 28px}
+  .steps-close p{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:800;letter-spacing:-.025em}
+
+  .proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+  .proof ul{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+  .proof li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;display:flex;gap:14px;align-items:baseline}
+  .proof li::before{content:"→";color:var(--red);font-weight:800}
+  .proof li code{font-family:var(--mono);font-size:.92em;font-weight:700}
+  .proof .btn{margin-top:30px}
+  .browser{border:2px solid var(--ink);box-shadow:14px 14px 0 var(--red);background:#fff}
+  .browser-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:2px solid var(--ink);background:var(--soft)}
+  .browser-bar .dots{display:flex;gap:6px;flex:none}
+  .browser-bar .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+  .browser-bar .dots i:first-child{background:var(--red);border-color:var(--red)}
+  .browser-bar .addr{font-family:var(--mono);font-size:12.5px;font-weight:700;border:1.5px solid var(--ink);background:#fff;padding:5px 14px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .thorcks{background:#0b0e14;color:#fff;padding:clamp(34px,4.5vw,58px);position:relative;overflow:hidden}
+  .thorcks::after{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .thorcks::before{content:"";position:absolute;right:-20px;top:-20px;width:150px;height:150px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+  .thorcks .t-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8fb8e8;margin-bottom:18px}
+  .thorcks h3{font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.035em;line-height:.98;font-weight:800;position:relative;z-index:1}
+  .thorcks h3 span{color:#3d8bfd}
+  .thorcks .slogan{margin-top:16px;font-size:16.5px;color:#c9d4e4;position:relative;z-index:1}
+  .thorcks .t-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:relative;z-index:1}
+  .thorcks .t-chips span{font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.35);padding:6px 13px;border-radius:999px}
+  .thorcks .t-cta{display:inline-flex;margin-top:30px;background:#22c15e;color:#04150a;font-weight:800;font-size:14.5px;padding:13px 22px;border-radius:999px;position:relative;z-index:1}
+
+  .packs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:#fff}
+  .pack{padding:clamp(28px,4vw,50px);display:flex;flex-direction:column}
+  .pack+.pack{border-left:2px solid var(--ink)}
+  .pack .p-tag{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-bottom:16px}
+  .pack h3{font-size:clamp(2rem,3.6vw,2.9rem);letter-spacing:-.04em;line-height:1;font-weight:800}
+  .pack .p-desc{margin-top:16px;font-size:15.5px;line-height:1.6;color:#3a3a3a;max-width:30em}
+  .pack ul{list-style:none;margin:30px 0 38px;border-top:1px solid var(--line)}
+  .pack li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:13px;align-items:baseline;line-height:1.5}
+  .pack li::before{content:"✓";color:var(--red);font-weight:800;flex:none}
+  .pack li code{font-family:var(--mono);font-size:.9em;font-weight:700}
+  .pack .btn{margin-top:auto;align-self:flex-start}
+  .pack.featured{background:var(--ink);color:#fff;position:relative}
+  .pack.featured .p-tag{color:#ffb3b8}
+  .pack.featured .p-desc{color:#d5d5d5}
+  .pack.featured ul{border-top-color:#333}
+  .pack.featured li{border-bottom-color:#333}
+  .pack.featured .btn{background:var(--red);border-color:var(--red)}
+  .pack.featured .btn:hover{background:#fff;color:var(--ink);border-color:#fff;box-shadow:6px 6px 0 var(--red)}
+  .pack .flag{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px}
+  .packs-note{margin-top:28px;font-size:16px;color:#2b2b2b}
+  .packs-note a{font-weight:800;text-decoration-color:var(--red);text-decoration-thickness:2.5px;text-underline-offset:4px}
+
+  .faq{border-top:2px solid var(--ink)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{
+    width:100%;display:flex;align-items:center;gap:20px;text-align:left;cursor:pointer;
+    background:none;border:0;font-family:var(--sans);color:var(--ink);
+    font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:800;letter-spacing:-.025em;
+    padding:24px 4px;min-height:56px;
+  }
+  .faq-q .qn{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--red);letter-spacing:.1em;flex:none}
+  .faq-q .sign{margin-left:auto;flex:none;width:34px;height:34px;border:2px solid var(--ink);display:grid;place-items:center;font-size:19px;font-weight:400;transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s,color .25s}
+  .faq-item.open .sign{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+  .faq-a{overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.16,1,.3,1)}
+  .faq-a p{padding:0 4px 28px 52px;font-size:15.5px;line-height:1.68;color:#333;max-width:52em}
+  .faq-a strong{color:var(--ink)}
+  .faq-a code{font-family:var(--mono);font-size:.92em;font-weight:700}
+
+  .final{background:var(--ink);color:#fff;padding:clamp(72px,11vh,130px) 0;position:relative;overflow:clip}
+  .final .sec-meta{color:#8a8a8a}
+  .final h2{font-size:clamp(2.4rem,5.6vw,4.9rem);max-width:13em}
+  .final .lead{margin-top:24px;font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.62;color:#cfcfcf;max-width:38em}
+  .final-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+  .final .btn{background:var(--red);border-color:var(--red);font-size:16.5px;padding:18px 32px}
+  .final .btn:hover{background:#fff;color:var(--ink);border-color:#fff;box-shadow:7px 7px 0 var(--red)}
+  .final .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  .final .btn.ghost:hover{background:#fff;color:var(--ink);box-shadow:7px 7px 0 var(--red)}
+  .final .big-pin{position:absolute;right:-40px;bottom:-90px;width:340px;opacity:.16;transform:rotate(10deg);pointer-events:none}
+
+  footer{background:var(--ink);color:#fff;border-top:1px solid #2c2c2c;padding:44px 0 40px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:22px 44px;align-items:center}
+  footer .wordmark{color:#fff}
+  footer .f-line{font-size:14px;color:#bdbdbd}
+  footer .f-domain{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:700}
+  footer .f-domain span{color:var(--red)}
+
+  .mobile-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:2px solid var(--ink);
+    transform:translateY(0);transition:transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .mobile-cta.hide{transform:translateY(115%)}
+  .mobile-cta a{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);min-height:56px}
+
+  .rv{opacity:0;transform:translateY(26px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+  .deliver article.rv:nth-child(3n+2),.steps article.rv:nth-child(2),.pain-list li.rv:nth-child(2){transition-delay:.09s}
+  .deliver article.rv:nth-child(3n),.steps article.rv:nth-child(3),.pain-list li.rv:nth-child(3){transition-delay:.18s}
+
+  @media (max-width:1080px){
+    nav.main{display:none}
+    .head-sub{display:none}
+    .head-in .btn{margin-left:auto}
+  }
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr}
+    .visual{min-height:500px;margin-top:8px}
+    .fc-search{left:0}
+    .fc-page{display:none}
+    .fc-maps{left:0;bottom:2%}
+    .fc-wa{right:0;bottom:6%}
+    .deliver{grid-template-columns:1fr 1fr}
+    .proof{grid-template-columns:1fr}
+    .pain-list{grid-template-columns:1fr}
+    .pain-list li{padding:20px 0}
+    .pain-list li+li{padding-left:0;border-left:0}
+  }
+  @media (max-width:640px){
+    .mobile-cta{display:block}
+    body{padding-bottom:96px}
+    .head-in{height:58px}
+    .wordmark{font-size:26px}
+    .hero{padding-top:30px}
+    .kicker{font-size:10.5px;letter-spacing:.14em}
+    .visual{min-height:460px}
+    .scene{width:min(430px,94vw)}
+    .fcard{padding:11px 13px;box-shadow:5px 5px 0 var(--ink)}
+    .fc-search{top:-16px}
+    .sec-meta .r{display:none}
+    .fc-search .q{font-size:12.5px;padding:7px 11px}
+    .fc-maps{max-width:196px}
+    .fc-maps .name{font-size:15px}
+    .fc-wa{max-width:204px;bottom:16%}
+    .fc-wa .msg{font-size:12.5px}
+    .pin-inner{width:72px;left:-36px}
+    .pin-label{bottom:34px;font-size:12px;right:18px}
+    .compare,.packs{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr 1fr}
+    .compare .you{border-left:0;border-top:2px solid var(--ink)}
+    .pack+.pack{border-left:0;border-top:2px solid var(--ink)}
+    .deliver{grid-template-columns:1fr}
+    .deliver h3{margin-top:26px}
+    .steps{grid-template-columns:1fr;gap:34px}
+    .faq-a p{padding-left:4px}
+    .browser{box-shadow:9px 9px 0 var(--red)}
+    footer .f-domain{margin-left:0}
+    .final .big-pin{width:220px;right:-70px}
+  }
+  @media (max-width:520px){
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+    .scene{transform:rotateX(50deg) rotateZ(-40deg)}
+  }
+  @media print{
+    .rv{opacity:1!important;transform:none!important}
+    .mobile-cta,header{display:none!important}
+  }
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <a class="wordmark" href="#topo" aria-label="Liova — início">li<svg class="pin-o" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e30613" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></svg>va</a>
+    <span class="head-sub">Presença Digital</span>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#entregas">O que entregamos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#cliente">Trabalho em destaque</a>
+      <a href="#pacotes">Pacotes</a>
+    </nav>
+    <a class="btn small" href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20uma%20proposta%20para%20minha%20empresa." target="_blank" rel="noopener">Pedir proposta <span class="arr">→</span></a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <div class="hero gridbg">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Presença digital para empresas locais</p>
+        <h1 aria-label="Sua empresa encontrada no Google. Seu WhatsApp tocando.">
+          <span class="line" data-text="Sua empresa" aria-hidden="true">Sua empresa</span>
+          <span class="line" data-text="encontrada no" aria-hidden="true">encontrada no</span>
+          <span class="line" data-text="Google." aria-hidden="true"><span class="u">Google</span><span class="dot">.</span></span>
+          <span class="line" data-text="Seu WhatsApp" aria-hidden="true">Seu WhatsApp</span>
+          <span class="line" data-text="tocando." aria-hidden="true">tocando<span class="dot">.</span></span>
+        </h1>
+        <p class="hero-sub">A Liova monta a presença completa da sua empresa na internet: <strong>página profissional, perfil no Google Maps, endereço próprio e e-mail da empresa</strong> — tudo pronto para o cliente te encontrar e te chamar, sem você precisar entender de tecnologia.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20minha%20empresa%20encontrada%20no%20Google." target="_blank" rel="noopener">Quero ser encontrado <span class="arr">→</span></a>
+          <a class="btn ghost" href="#cliente">Ver trabalho em destaque</a>
+        </div>
+        <ul class="hero-points">
+          <li>Página + Google + WhatsApp</li>
+          <li>Contas no nome da sua empresa</li>
+          <li>Gestão mensal inclusa</li>
+        </ul>
+        <p class="hero-meta"><b>Atendimento online</b> para todas as regiões<br><b>Presencial</b> na Baixada Santista · Horário comercial</p>
+      </div>
+
+      <div class="visual" id="visual" aria-hidden="true">
+        <div class="stage">
+          <div class="scene" id="scene">
+            <div class="plane plane-streets">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="none">
+                <g stroke="#dedcd6" stroke-width="17">
+                  <path d="M0 120H600M0 265H600M0 400H600M0 520H600"/>
+                  <path d="M105 0V600M245 0V600M385 0V600M505 0V600"/>
+                </g>
+                <g stroke="#efeee9" stroke-width="3">
+                  <path d="M0 120H600M0 265H600M0 400H600M0 520H600"/>
+                  <path d="M105 0V600M245 0V600M385 0V600M505 0V600"/>
+                </g>
+                <g fill="#f0efe9">
+                  <rect x="18" y="18" width="70" height="84"/>
+                  <rect x="262" y="282" width="106" height="100"/>
+                  <rect x="18" y="418" width="70" height="84"/>
+                  <rect x="522" y="418" width="62" height="84"/>
+                </g>
+              </svg>
+            </div>
+            <div class="plane plane-blocks">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="none">
+                <g fill="#ffffff" stroke="#0a0a0a" stroke-width="1.6">
+                  <rect x="24" y="26" width="62" height="76"/>
+                  <rect x="126" y="26" width="96" height="76"/>
+                  <rect x="404" y="26" width="82" height="76"/>
+                  <rect x="24" y="142" width="62" height="100"/>
+                  <rect x="126" y="142" width="44" height="100" fill="#f2f2ef"/>
+                  <rect x="196" y="142" width="30" height="100"/>
+                  <rect x="522" y="142" width="58" height="100"/>
+                  <rect x="24" y="286" width="62" height="92"/>
+                  <rect x="126" y="286" width="96" height="40" fill="#f2f2ef"/>
+                  <rect x="404" y="286" width="82" height="92"/>
+                  <rect x="522" y="286" width="58" height="92" fill="#f2f2ef"/>
+                  <rect x="24" y="422" width="62" height="76"/>
+                  <rect x="262" y="422" width="104" height="76"/>
+                  <rect x="404" y="422" width="82" height="76" fill="#f2f2ef"/>
+                  <rect x="126" y="540" width="96" height="42"/>
+                  <rect x="404" y="540" width="82" height="42"/>
+                </g>
+                <rect x="366" y="140" width="128" height="108" fill="#fff4f4" stroke="#e30613" stroke-width="3"/>
+                <path class="route-base" d="M58 556H180V400H320V300H430V222"/>
+                <path class="route" id="route" d="M58 556H180V400H320V300H430V222"/>
+                <circle class="route-dot" cx="58" cy="556" r="8"/>
+              </svg>
+            </div>
+            <div class="plane plane-pin">
+              <div class="pin-shadow"></div>
+              <div class="pin-stand">
+                <div class="pin-inner">
+                  <svg viewBox="0 0 24 24"><path fill="#e30613" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></svg>
+                </div>
+                <div class="pin-label">Sua empresa aqui<small>Encontrada no Google</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fcard fc-search">
+          <p class="fc-tag">Busca no Google</p>
+          <p class="q"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>empresa perto de mim</p>
+        </div>
+        <div class="fcard fc-page">
+          <p class="fc-tag">Página profissional</p>
+          <p class="url">suaempresa.liova.com.br</p>
+          <p>Serviços, fotos e botão direto para o seu WhatsApp.</p>
+        </div>
+        <div class="fcard fc-maps">
+          <p class="fc-tag">Perfil no Maps</p>
+          <p class="name">Sua empresa</p>
+          <p class="stars">★★★★★ <span>avaliações de clientes</span></p>
+          <p class="chips"><span>Ligar</span><span>Rotas</span><span>Site</span></p>
+        </div>
+        <div class="fcard fc-wa">
+          <p class="fc-tag">Mensagem nova</p>
+          <p class="msg">Olá! Achei vocês no <b>Google</b>. Pode me passar um orçamento?</p>
+          <p class="meta"><b>Cliente novo</b><span class="ticks">✓✓</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="problema">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-meta"><span><span class="n">01</span>&nbsp;&nbsp;O problema</span><span class="r">Liova — Presença Digital</span></div>
+        <h2>Seu cliente procura no Google. E encontra o concorrente<span class="dot">.</span></h2>
+        <p class="sec-lead">Quando alguém precisa de um serviço, a primeira coisa que faz é pesquisar no celular. Quem aparece no mapa, com avaliações e botão de WhatsApp, <strong>recebe a ligação</strong>. Quem não aparece, nem entra na disputa — mesmo sendo melhor.</p>
+      </div>
+      <ul class="pain-list">
+        <li class="rv"><b>Sem perfil no Google Maps</b>sua empresa não aparece para quem está perto e pronto para comprar.</li>
+        <li class="rv"><b>Só o Instagram não basta</b>quem pesquisa no Google não rola feed — clica em quem aparece primeiro.</li>
+        <li class="rv"><b>Sem página própria</b>o cliente não encontra seus serviços, suas fotos nem um jeito rápido de te chamar.</li>
+      </ul>
+      <div class="compare rv">
+        <div class="rival">
+          <p class="who">Busca: “serviço perto de mim”</p>
+          <h3>Seu concorrente</h3>
+          <p><strong>Aparece no Maps.</strong></p>
+          <p class="stars">★★★★★ <span>avaliações de clientes</span></p>
+          <p>Perfil completo, fotos, horário de funcionamento e página própria.</p>
+          <p style="margin-top:16px;font-weight:700;color:#fff">WhatsApp&nbsp;&nbsp;·&nbsp;&nbsp;Ligar&nbsp;&nbsp;·&nbsp;&nbsp;Rotas</p>
+        </div>
+        <div class="you">
+          <p class="who">Na mesma busca</p>
+          <h3>Sua empresa</h3>
+          <svg class="ghost-pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a0a0a" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></svg>
+          <p><strong>Não aparece.</strong></p>
+          <p>Sem perfil, sem página, sem botão de contato. O cliente nem sabe que você existe.</p>
+        </div>
+      </div>
+      <p class="pain-close rv">A Liova existe para inverter esse resultado: <span class="hl">a sua empresa no topo da busca.</span></p>
+    </div>
+  </section>
+
+  <section class="sec gridbg" id="entregas" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-meta"><span><span class="n">02</span>&nbsp;&nbsp;O que a Liova entrega</span><span class="r">06 entregas</span></div>
+        <h2>Presença completa, sem você virar técnico<span class="dot">.</span></h2>
+        <p class="sec-lead">Não é só “um site”. É tudo o que a sua empresa precisa para ser encontrada, passar confiança e receber pedidos — montado, organizado e cuidado pela Liova.</p>
+      </div>
+      <div class="deliver">
+        <article class="rv"><span class="bar"></span><p class="num">01</p><h3>Página profissional</h3><p>Uma página rápida e bonita com seus serviços, fotos e botão direto para o seu WhatsApp. Feita para convencer no celular, onde o cliente está.</p></article>
+        <article class="rv"><span class="bar"></span><p class="num">02</p><h3>Perfil no Google Maps</h3><p>Criamos e organizamos o Perfil da Empresa no Google: nome, serviços, fotos, horários e área de atendimento, para você aparecer na busca e no mapa.</p></article>
+        <article class="rv"><span class="bar"></span><p class="num">03</p><h3>Endereço profissional</h3><p>Sua empresa com endereço próprio na internet: <code>suaempresa.liova.com.br</code> ou o seu domínio <code>.com.br</code>, se preferir. Fácil de falar, fácil de lembrar.</p></article>
+        <article class="rv"><span class="bar"></span><p class="num">04</p><h3>E-mail da empresa</h3><p>E-mail com o nome da sua empresa para orçamentos e cadastros, no lugar do e-mail pessoal. Mais confiança para quem recebe.</p></article>
+        <article class="rv"><span class="bar"></span><p class="num">05</p><h3>Avaliações que vendem</h3><p>Link direto para o cliente avaliar no Google e acompanhamento das avaliações. Empresa bem avaliada é a primeira a ser chamada.</p></article>
+        <article class="rv"><span class="bar"></span><p class="num">06</p><h3>Gestão mensal</h3><p>Posts e atualizações no perfil do Google, ajustes na página e cuidado contínuo. Sua presença não fica abandonada depois da entrega.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como-funciona" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-meta"><span><span class="n">03</span>&nbsp;&nbsp;Como funciona</span><span class="r">03 passos</span></div>
+        <h2>Três passos. Você só aprova<span class="dot">.</span></h2>
+        <p class="sec-lead">Sem reunião técnica, sem termo complicado. Você conta sobre a sua empresa e a Liova faz o resto.</p>
+      </div>
+      <div class="steps">
+        <article class="rv"><p class="big">1</p><h3>Você conta da sua empresa</h3><p>Uma conversa simples: o que você vende, para quem, suas fotos e seu WhatsApp de atendimento. É só isso que precisamos para começar.</p></article>
+        <article class="rv"><p class="big">2</p><h3>A Liova monta tudo</h3><p>Página profissional, perfil no Google Maps, endereço na internet e e-mail da empresa — tudo no nome da sua empresa, pronto para você aprovar no celular.</p></article>
+        <article class="rv"><p class="big">3</p><h3>Cliente encontra e chama</h3><p>Sua empresa passa a aparecer para quem procura no Google, e o pedido chega direto no seu WhatsApp. A Liova cuida da presença todo mês.</p></article>
+      </div>
+      <div class="steps-close rv">
+        <p>Você continua cuidando do seu negócio. A internet, a gente cuida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cliente" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-meta"><span><span class="n">04</span>&nbsp;&nbsp;Trabalho em destaque</span><span class="r">Referência</span></div>
+      </div>
+      <div class="proof">
+        <div class="rv">
+          <h2>Thorcks Segurança<span class="dot">.</span></h2>
+          <p class="sec-lead">Página premium com efeito 3D, endereço profissional em <strong>thorcks.liova.com.br</strong> e botão direto para o WhatsApp — presença completa para ser encontrada e chamada. <strong>É esse padrão que a Liova entrega.</strong></p>
+          <ul>
+            <li>Página premium com efeito 3D apresentando os serviços de segurança</li>
+            <li>Endereço profissional: <code>thorcks.liova.com.br</code></li>
+            <li>Botão de WhatsApp direto para pedir orçamento</li>
+            <li>Identidade própria da empresa, pronta para compartilhar</li>
+          </ul>
+          <a class="btn" href="https://thorcks.liova.com.br" target="_blank" rel="noopener">Visitar a página da Thorcks <span class="arr">↗</span></a>
+        </div>
+        <div class="browser rv" aria-hidden="true">
+          <div class="browser-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="addr">thorcks.liova.com.br</span>
+          </div>
+          <div class="thorcks">
+            <p class="t-tag">Segurança patrimonial</p>
+            <h3>Thorcks<br><span>Segurança</span></h3>
+            <p class="slogan">Sua segurança é a nossa prioridade.</p>
+            <p class="t-chips"><span>Condomínios</span><span>Empresas</span><span>Eventos</span></p>
+            <span class="t-cta">Pedir orçamento no WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gridbg" id="pacotes" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-meta"><span><span class="n">05</span>&nbsp;&nbsp;Pacotes</span><span class="r">Essencial / Completo</span></div>
+        <h2>Escolha o tamanho da sua presença<span class="dot">.</span></h2>
+        <p class="sec-lead">Dois caminhos, o mesmo objetivo: sua empresa encontrada no Google e chamada no WhatsApp. A proposta é montada para a realidade da sua empresa.</p>
+      </div>
+      <div class="packs rv">
+        <article class="pack">
+          <p class="p-tag">Para começar a aparecer</p>
+          <h3>Essencial</h3>
+          <p class="p-desc">O básico bem feito para sua empresa sair do invisível e começar a receber contatos pelo Google.</p>
+          <ul>
+            <li>Página profissional com serviços, fotos e botão de WhatsApp</li>
+            <li>Endereço <code>suaempresa.liova.com.br</code></li>
+            <li>Perfil da Empresa no Google Maps criado e organizado</li>
+            <li>Link direto para clientes avaliarem no Google</li>
+            <li>Contas no nome da sua empresa</li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20uma%20proposta%20do%20pacote%20Essencial." target="_blank" rel="noopener">Pedir proposta no WhatsApp <span class="arr">→</span></a>
+        </article>
+        <article class="pack featured">
+          <span class="flag">Presença completa</span>
+          <p class="p-tag">Para dominar a busca local</p>
+          <h3>Completo</h3>
+          <p class="p-desc">Tudo do Essencial, mais a estrutura e o cuidado mensal para sua empresa ficar sempre à frente do concorrente.</p>
+          <ul>
+            <li>Tudo do pacote Essencial</li>
+            <li>Domínio próprio <code>.com.br</code> da sua empresa, se preferir</li>
+            <li>E-mail profissional com o nome da empresa</li>
+            <li>Posts e atualizações no perfil do Google</li>
+            <li>Acompanhamento das avaliações dos clientes</li>
+            <li>Gestão mensal: ajustes na página e na presença</li>
+          </ul>
+          <a class="btn" href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20uma%20proposta%20do%20pacote%20Completo." target="_blank" rel="noopener">Pedir proposta no WhatsApp <span class="arr">→</span></a>
+        </article>
+      </div>
+      <p class="packs-note rv">Não sabe qual combina com a sua empresa? <a href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20uma%20proposta%20para%20minha%20empresa." target="_blank" rel="noopener">Peça a proposta no WhatsApp</a> e a gente indica o caminho certo para o seu momento — sem compromisso.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-meta"><span><span class="n">06</span>&nbsp;&nbsp;Perguntas frequentes</span><span class="r">Sem jargão</span></div>
+        <h2>O que todo dono pergunta antes<span class="dot">.</span></h2>
+      </div>
+      <div class="faq rv">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="qn">P.01</span>Já tenho Instagram. Preciso disso também?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Precisa — porque são momentos diferentes. O Instagram fala com quem <strong>já te conhece</strong>. O Google fala com quem está <strong>procurando agora</strong> o que você vende, perto de você, pronto para chamar. A Liova coloca sua empresa nesse segundo momento, e a página ainda vira o link perfeito para a bio do seu Instagram.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="qn">P.02</span>Preciso ter domínio próprio?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Não é obrigatório. Sua empresa pode ficar em um endereço da Liova, como <code>suaempresa.liova.com.br</code>, pronto para compartilhar. Se um dia quiser o seu próprio <code>.com.br</code>, a página muda de endereço sem precisar refazer nada — e a gente te orienta no registro, no nome da sua empresa.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="qn">P.03</span>As contas ficam no meu nome?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Sim. O Perfil da Empresa no Google e o e-mail são criados <strong>na conta da sua empresa</strong>, com recuperação no seu telefone. A Liova entra como gestora para fazer o trabalho do dia a dia — mas a casa é sua, sempre.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="qn">P.04</span>O que a mensalidade cobre?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>O cuidado contínuo da sua presença: página no ar e atualizada, posts e novidades no perfil do Google, acompanhamento das avaliações e ajustes quando sua empresa mudar — novo serviço, nova foto, novo horário. Presença digital não é algo que se faz uma vez e abandona; é o que mantém você <strong>à frente de quem parou no tempo</strong>.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="qn">P.05</span>Eu não entendo nada de tecnologia. Consigo acompanhar?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Consegue — e nem precisa acompanhar a parte técnica. Você aprova a página no celular, recebe os pedidos no seu WhatsApp e pronto. <strong>A Liova cuida do resto.</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="proposta">
+    <div class="wrap">
+      <div class="sec-meta rv"><span><span class="n" style="color:var(--red);font-weight:700">07</span>&nbsp;&nbsp;Próximo passo</span><span>Liova</span></div>
+      <h2 class="rv">Pronto para ser a empresa que o cliente encontra primeiro<span class="dot">?</span></h2>
+      <p class="lead rv">Peça a proposta da Liova e receba o plano de presença montado para a sua empresa: página, Google Maps, endereço profissional e gestão mensal. Atendemos <strong style="color:#fff">online em todas as regiões</strong> e <strong style="color:#fff">presencialmente na Baixada Santista</strong>.</p>
+      <div class="final-ctas rv">
+        <a class="btn" href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20uma%20proposta%20para%20minha%20empresa." target="_blank" rel="noopener">Quero minha proposta <span class="arr">→</span></a>
+        <a class="btn ghost" href="https://thorcks.liova.com.br" target="_blank" rel="noopener">Ver a Thorcks no ar <span class="arr">↗</span></a>
+      </div>
+      <div class="contact-grid rv">
+        <div><p class="c-tag">WhatsApp</p><a href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20minha%20empresa%20encontrada%20no%20Google." target="_blank" rel="noopener">(13) 99777-2342</a></div>
+        <div><p class="c-tag">E-mail</p><a href="mailto:luizfabiocamargo@gmail.com">luizfabiocamargo@gmail.com</a></div>
+        <div><p class="c-tag">Atendimento</p><p class="c-val">Online: todas as regiões<br>Presencial: Baixada Santista</p></div>
+        <div><p class="c-tag">Horário</p><p class="c-val">Horário comercial</p></div>
+      </div>
+    </div>
+    <svg class="big-pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e30613" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></svg>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="wordmark">li<svg class="pin-o" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e30613" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></svg>va</span>
+    <p class="f-line">Sua empresa encontrada no Google. Seu WhatsApp tocando.</p>
+    <p class="f-domain">liova<span>.</span>com<span>.</span>br</p>
+    <div class="foot-contacts">
+      <span>WhatsApp: <a href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20minha%20empresa%20encontrada%20no%20Google." target="_blank" rel="noopener">(13) 99777-2342</a></span>
+      <span>E-mail: <a href="mailto:luizfabiocamargo@gmail.com">luizfabiocamargo@gmail.com</a></span>
+      <span>Online para todas as regiões · Presencial na Baixada Santista</span>
+      <span>Horário comercial</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a href="https://wa.me/5513997772342?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Liova%20e%20quero%20minha%20empresa%20encontrada%20no%20Google." target="_blank" rel="noopener">Quero ser encontrado no WhatsApp <span aria-hidden="true">→</span></a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var visual = document.getElementById("visual");
+  var route = document.getElementById("route");
+  var routeLen = 0;
+  if (route && route.getTotalLength) {
+    routeLen = route.getTotalLength();
+    route.style.strokeDasharray = routeLen;
+  }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+
+  var target = { mx:0, my:0, sep:30, routeP:.35, par:0, hx:5 };
+  var cur    = { mx:0, my:0, sep:30, routeP:.35, par:0, hx:5 };
+
+  function apply(){
+    visual.style.setProperty("--mx", cur.mx.toFixed(3));
+    visual.style.setProperty("--my", cur.my.toFixed(3));
+    visual.style.setProperty("--sep", cur.sep.toFixed(1) + "px");
+    visual.style.setProperty("--par", cur.par.toFixed(1) + "px");
+    visual.style.setProperty("--tilt-x", (cur.my * -3.2).toFixed(2) + "deg");
+    visual.style.setProperty("--tilt-z", (cur.mx * 2.6).toFixed(2) + "deg");
+    root.style.setProperty("--hx", cur.hx.toFixed(1) + "px");
+    if (routeLen) route.style.strokeDashoffset = (routeLen * (1 - cur.routeP)).toFixed(1);
+  }
+  function readScroll(){
+    var y = window.scrollY || 0;
+    var vh = window.innerHeight || 800;
+    var p = clamp(y / (vh * 0.95), 0, 1);
+    target.sep    = 30 + p * 88;
+    target.routeP = 0.35 + clamp(y / (vh * 0.8), 0, 1) * 0.65;
+    target.par    = -p * 46;
+    var hxBase = clamp(window.innerWidth * 0.006, 2.5, 5);
+    target.hx     = hxBase + clamp(y * 0.02, 0, hxBase * 2.2);
+  }
+
+  if (reduced) {
+    cur.sep = target.sep = 44;
+    cur.routeP = target.routeP = 1;
+    apply();
+  } else {
+    readScroll();
+    cur.sep = target.sep; cur.routeP = target.routeP;
+    cur.par = target.par; cur.hx = target.hx;
+    apply();
+    var heroVisible = true, rafId = null;
+    function loop(){
+      var k = 0.085, done = true;
+      for (var key in target) {
+        var d = target[key] - cur[key];
+        if (Math.abs(d) > 0.0006) done = false;
+        cur[key] += d * k;
+      }
+      apply();
+      if (!done && heroVisible) { rafId = requestAnimationFrame(loop); }
+      else { rafId = null; }
+    }
+    function kick(){ if (!rafId && heroVisible) rafId = requestAnimationFrame(loop); }
+    window.addEventListener("scroll", function(){ readScroll(); kick(); }, { passive:true });
+    window.addEventListener("resize", function(){ readScroll(); kick(); }, { passive:true });
+    var fine = window.matchMedia("(pointer: fine)").matches;
+    if (fine) {
+      var hero = document.querySelector(".hero");
+      hero.addEventListener("mousemove", function(e){
+        var r = hero.getBoundingClientRect();
+        target.mx = clamp(((e.clientX - r.left) / r.width - .5) * 2, -1, 1);
+        target.my = clamp(((e.clientY - r.top) / r.height - .5) * 2, -1, 1);
+        kick();
+      });
+      hero.addEventListener("mouseleave", function(){
+        target.mx = 0; target.my = 0; kick();
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible) kick();
+      }, { threshold: 0 }).observe(visual);
+    }
+  }
+
+  var rvs = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+  function reveal(el){ el.classList.add("in"); }
+  if (reduced) {
+    rvs.forEach(reveal);
+  } else {
+    /* IO + conferência por rolagem: o conteúdo nunca fica preso invisível */
+    function checkRv(){
+      var vh = window.innerHeight || 800;
+      rvs = rvs.filter(function(el){
+        if (el.getBoundingClientRect().top < vh * 0.94) { reveal(el); return false; }
+        return true;
+      });
+    }
+    checkRv();
+    window.addEventListener("scroll", checkRv, { passive:true });
+    window.addEventListener("resize", checkRv, { passive:true });
+    window.addEventListener("load", checkRv);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { reveal(en.target); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+      rvs.forEach(function(el){ io.observe(el); });
+    }
+  }
+
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        o.querySelector(".faq-a").style.maxHeight = "0px";
+      });
+      if (!open) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+
+  var cta = document.getElementById("mobileCta");
+  var finalSec = document.getElementById("proposta");
+  if ("IntersectionObserver" in window && cta && finalSec) {
+    new IntersectionObserver(function(entries){
+      cta.classList.toggle("hide", entries[0].isIntersecting);
+    }, { threshold: 0.18 }).observe(finalSec);
+  }
+})();
+</script>
+</body>
+</html>
