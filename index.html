@@ -194,6 +194,54 @@
   .pain-close{margin-top:30px;font-size:clamp(1.15rem,2vw,1.5rem);font-weight:800;letter-spacing:-.025em;line-height:1.3}
   .pain-close .hl{background:var(--red);color:#fff;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
+  /* Cena programada: busca no Google (loop de 8s, pausa fora da tela) */
+  .gscene{position:relative;width:min(560px,100%);height:600px;margin:8px auto 0;background:#f4f1ea;color:#111;border:2px solid #111;border-radius:24px;overflow:hidden;background-image:linear-gradient(to right,rgba(0,0,0,.045) 1px,transparent 1px);background-size:54px 100%}
+  .gscene *{animation-play-state:paused}
+  .gscene.play *{animation-play-state:running}
+  .gs-top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #111;padding-bottom:10px;font-weight:800;letter-spacing:.04em}
+  .gs-top sup{color:#e30613;font-size:11px}
+  .gs-top span{font-weight:600;font-size:13px}
+  .gs-search{position:absolute;top:78px;left:22px;right:22px;height:56px;background:#fff;border:2px solid #111;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;box-shadow:5px 6px 0 rgba(0,0,0,.14)}
+  .gs-typed{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;width:0;animation:gs-type 8s steps(20) infinite}
+  .gs-caret{width:2px;height:22px;background:#e30613;animation:gs-blink .7s steps(1) infinite}
+  .gs-label{position:absolute;top:150px;left:24px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6b675e;opacity:0;animation:gs-label 8s ease infinite}
+  .gs-card{position:absolute;left:22px;right:22px;background:#fff;border:2px solid #111;border-radius:18px;padding:16px 18px}
+  .gs-rival{top:178px;opacity:0;animation:gs-rival 8s ease infinite}
+  .gs-rival .gs-name{font-weight:700;color:#8a857a}
+  .gs-rival .gs-meta{font-size:13px;color:#a39d90;margin-top:3px}
+  .gs-mine{top:252px;box-shadow:7px 8px 0 rgba(227,6,19,.16);opacity:0;animation:gs-mine 8s cubic-bezier(.2,.9,.25,1.15) infinite}
+  .gs-row{display:flex;align-items:center;gap:12px}
+  .gs-pin{width:34px;height:34px;flex:0 0 auto;animation:gs-pindrop 8s ease infinite;transform-origin:50% 100%}
+  .gs-mine .gs-name{font-size:21px;font-weight:800}
+  .gs-stars{color:#f5a623;font-size:15px;letter-spacing:2px}
+  .gs-stars small{color:#6b675e;letter-spacing:0;font-size:12px;font-weight:600}
+  .gs-meta{font-size:13px;color:#55524b;margin-top:2px}
+  .gs-btn{margin-top:14px;background:#25d366;color:#fff;font-weight:800;font-size:16px;text-align:center;padding:13px;border-radius:999px;animation:gs-btn 8s ease infinite}
+  .gs-cursor{position:absolute;width:22px;height:22px;border-radius:50%;background:#111;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:0;animation:gs-cursor 8s ease infinite;z-index:5}
+  .gs-notif{position:absolute;left:22px;right:22px;bottom:86px;background:#111;color:#fff;border-radius:18px;padding:15px 18px;display:flex;gap:12px;align-items:center;opacity:0;animation:gs-notif 8s cubic-bezier(.2,.9,.3,1.2) infinite;z-index:4}
+  .gs-check{width:36px;height:36px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:0 0 auto}
+  .gs-notif b{font-size:16px;display:block}
+  .gs-notif small{color:#bdbdbd;font-size:12px}
+  .gs-close{position:absolute;left:22px;right:22px;bottom:28px;display:flex;justify-content:space-between;align-items:baseline;opacity:0;animation:gs-close 8s ease infinite}
+  .gs-close b{font-size:19px}
+  .gs-close span{color:#e30613;font-weight:700;font-size:14px}
+  @keyframes gs-type{0%,7%{width:0}26%,100%{width:19ch}}
+  @keyframes gs-blink{50%{opacity:0}}
+  @keyframes gs-label{0%,24%{opacity:0}32%,100%{opacity:1}}
+  @keyframes gs-rival{0%,24%{opacity:0;transform:translateY(16px)}32%,52%{opacity:.75;transform:none}60%,100%{opacity:.32;transform:scale(.985)}}
+  @keyframes gs-mine{0%,36%{opacity:0;transform:translateY(46px) scale(.96)}47%,100%{opacity:1;transform:none}}
+  @keyframes gs-pindrop{0%,40%{transform:translateY(-34px)}50%{transform:translateY(3px)}56%{transform:translateY(-5px)}62%,100%{transform:none}}
+  @keyframes gs-btn{0%,63%{transform:scale(1)}67%{transform:scale(.955)}72%,100%{transform:scale(1)}}
+  @keyframes gs-cursor{0%,52%{opacity:0;left:78%;top:300px}58%{opacity:1}66%{opacity:1;left:56%;top:392px}72%,100%{opacity:0;left:56%;top:392px}}
+  @keyframes gs-notif{0%,70%{opacity:0;transform:translateY(34px)}79%,100%{opacity:1;transform:none}}
+  @keyframes gs-close{0%,80%{opacity:0;transform:translateY(10px)}88%,100%{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .gs-typed{width:19ch}
+    .gs-label,.gs-mine,.gs-notif,.gs-close{opacity:1}
+    .gs-rival{opacity:.4}
+    .gs-cursor{display:none}
+  }
+
   .deliver{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:1px solid var(--line)}
   .deliver article{padding:30px 28px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .25s;background:rgba(255,255,255,.6)}
   .deliver article:hover{background:var(--soft)}
@@ -509,22 +557,31 @@
         <li class="rv"><b>Só o Instagram não basta</b>quem pesquisa no Google não rola feed — clica em quem aparece primeiro.</li>
         <li class="rv"><b>Sem página própria</b>o cliente não encontra seus serviços, suas fotos nem um jeito rápido de te chamar.</li>
       </ul>
-      <div class="compare rv">
-        <div class="rival">
-          <p class="who">Busca: “serviço perto de mim”</p>
-          <h3>Seu concorrente</h3>
-          <p><strong>Aparece no Maps.</strong></p>
-          <p class="stars">★★★★★ <span>avaliações de clientes</span></p>
-          <p>Perfil completo, fotos, horário de funcionamento e página própria.</p>
-          <p style="margin-top:16px;font-weight:700;color:#fff">WhatsApp&nbsp;&nbsp;·&nbsp;&nbsp;Ligar&nbsp;&nbsp;·&nbsp;&nbsp;Rotas</p>
+      <div class="gscene rv" id="gscene" role="img" aria-label="Animação: o cliente busca empresa perto de mim no Google, encontra a sua empresa em destaque e chama no WhatsApp">
+        <div class="gs-top"><div>LIOVA <sup>®</sup></div><span>cena 01</span></div>
+        <div class="gs-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <div class="gs-typed">empresa perto de mim</div><div class="gs-caret"></div>
         </div>
-        <div class="you">
-          <p class="who">Na mesma busca</p>
-          <h3>Sua empresa</h3>
-          <svg class="ghost-pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a0a0a" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.3 7.2 13.2 7.2 13.2s7.2-7.9 7.2-13.2A7.2 7.2 0 0 0 12 1.8zm0 9.9a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></svg>
-          <p><strong>Não aparece.</strong></p>
-          <p>Sem perfil, sem página, sem botão de contato. O cliente nem sabe que você existe.</p>
+        <div class="gs-label">Resultados perto de você</div>
+        <div class="gs-card gs-rival"><div class="gs-name">Concorrente</div><div class="gs-meta">Sem página · sem avaliações recentes</div></div>
+        <div class="gs-card gs-mine">
+          <div class="gs-row">
+            <svg class="gs-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 15.6 4 9.5A8 8 0 1 1 20 9.5C20 15.6 12 22 12 22Z" fill="#e30613"/><circle cx="12" cy="9.5" r="3.2" fill="#fff"/></svg>
+            <div>
+              <div class="gs-name">Sua Empresa</div>
+              <div class="gs-stars">★★★★★ <small>exemplo</small></div>
+              <div class="gs-meta">Aberto agora · perto de você</div>
+            </div>
+          </div>
+          <div class="gs-btn">Chamar no WhatsApp</div>
         </div>
+        <div class="gs-cursor"></div>
+        <div class="gs-notif">
+          <div class="gs-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+          <div><b>Oi! Vi vocês no Google</b><small>mensagem nova · agora</small></div>
+        </div>
+        <div class="gs-close"><b>Seu WhatsApp tocando.</b><span>liova.com.br</span></div>
       </div>
       <p class="pain-close rv">A Liova existe para inverter esse resultado: <span class="hl">a sua empresa no topo da busca.</span></p>
     </div>
@@ -837,6 +894,17 @@
       }
     });
   });
+
+  var gscene = document.getElementById("gscene");
+  if (gscene) {
+    if (reduced || !("IntersectionObserver" in window)) {
+      gscene.classList.add("play");
+    } else {
+      new IntersectionObserver(function(entries){
+        gscene.classList.toggle("play", entries[0].isIntersecting);
+      }, { threshold: 0.25 }).observe(gscene);
+    }
+  }
 
   var cta = document.getElementById("mobileCta");
   var finalSec = document.getElementById("proposta");
